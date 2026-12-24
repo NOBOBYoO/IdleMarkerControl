@@ -1,0 +1,7 @@
+<rml><head><title>Idle Marker Control</title>
+<link type="text/rcss" href="Hud.rcss"/>
+</head>
+<body>
+<div id="status"><span class="dot"/>Idle Marker Control: <span id="status-state"/><span id="status-hint"><span class="sep">·</span><span class="hint"><span id="status-key"/><span id="status-verb"/></span></span><div id="status-hold"/></div>
+<div id="tag"><div id="name"/><div id="meta"/><div id="scan"/></div>
+</body></rml>

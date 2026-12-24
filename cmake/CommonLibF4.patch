@@ -1,0 +1,56 @@
+diff --git a/include/F4SE/Versions.hpp b/include/F4SE/Versions.hpp
+index c6ab061..925c90d 100644
+--- a/include/F4SE/Versions.hpp
++++ b/include/F4SE/Versions.hpp
+@@ -62,6 +62,8 @@ namespace F4SE
+ 	inline constexpr auto RUNTIME_1_11_159 = REL::CreateRuntime(1, 11, 159, 0);
+ 	inline constexpr auto RUNTIME_1_11_169 = REL::CreateRuntime(1, 11, 169, 0);
+ 	inline constexpr auto RUNTIME_1_11_191 = REL::CreateRuntime(1, 11, 191, 0);
++	inline constexpr auto RUNTIME_1_11_221 = REL::CreateRuntime(1, 11, 221, 0);
++	inline constexpr auto RUNTIME_1_11_240 = REL::CreateRuntime(1, 11, 240, 0);
+ 
+ 	inline constexpr auto RUNTIME_VR_1_2_72 = REL::CreateVRRuntime(1, 2, 72, 0);
+ 
+@@ -70,5 +72,5 @@ namespace F4SE
+ 	inline constexpr auto RUNTIME_LATEST_NG = RUNTIME_1_10_984;
+ 	inline constexpr auto RUNTIME_LATEST_AE = RUNTIME_1_11_191;
+ 
+-	inline constexpr auto RUNTIME_LATEST = RUNTIME_LATEST_AE;
++	inline constexpr auto RUNTIME_LATEST = RUNTIME_1_11_240;
+ }
+diff --git a/src/F4SE/Runtimes.cpp b/src/F4SE/Runtimes.cpp
+index e24dd07..6cc66ea 100644
+--- a/src/F4SE/Runtimes.cpp
++++ b/src/F4SE/Runtimes.cpp
+@@ -37,14 +37,14 @@ namespace F4SE::Impl
+ 		auto runtime = REL::Runtime::INVALID;
+ 
+ #if COMMONLIB_RUNTIME_AE == 1 || (COMMONLIB_RUNTIME_VR == 0 && COMMONLIB_RUNTIME_OG == 0 && COMMONLIB_RUNTIME_NG == 0)
+-		if (runtimeType == RuntimeType::kNone && a_runtimeVersion >= F4SE::RUNTIME_LATEST_AE) {
++		if (runtimeType == RuntimeType::kNone && a_runtimeVersion >= F4SE::RUNTIME_1_11_137) {
+ 			runtimeType = RuntimeType::kAE;
+ 			runtime = REL::CreateRuntime(a_runtimeVersion);
+ 		}
+ #endif
+ 
+ #if COMMONLIB_RUNTIME_NG == 1
+-		if (runtimeType == RuntimeType::kNone && a_runtimeVersion >= F4SE::RUNTIME_LATEST_NG) {
++		if (runtimeType == RuntimeType::kNone && a_runtimeVersion >= F4SE::RUNTIME_1_10_980) {
+ 			runtimeType = RuntimeType::kNG;
+ 			runtime = REL::CreateRuntime(a_runtimeVersion);
+ 		}
+diff --git a/src/REL/Iddb.cpp b/src/REL/Iddb.cpp
+index 3b4cabf..cea6d44 100644
+--- a/src/REL/Iddb.cpp
++++ b/src/REL/Iddb.cpp
+@@ -674,7 +674,9 @@ namespace REL
+ 						{ REX::Version(1, 10, 163, 0), 0x9FACC538CC3422A1ui64 },
+ 						{ REX::Version(1, 10, 984, 0), 0x7E4586F67B484062ui64 },
+ 						{ REX::Version(1, 11, 159, 0), 0xAC7DF73ABF00FFEBui64 },
+-						{ REX::Version(1, 11, 191, 0), 0xB3991DE2AC1EB7F9ui64 }
++						{ REX::Version(1, 11, 191, 0), 0xB3991DE2AC1EB7F9ui64 },
++						{ REX::Version(1, 11, 221, 0), 0xC5C8C8881A1B9F7Aui64 },
++						{ REX::Version(1, 11, 240, 0), 0xC205D6B069266A04ui64 }
+ 					},
+ 					.supportsStreaming = false
+ 				})

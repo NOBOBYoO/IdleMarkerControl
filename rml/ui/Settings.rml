@@ -1,0 +1,110 @@
+<rml><head><title>Idle Marker Control</title>
+<link type="text/rcss" href="Settings.rcss"/>
+</head>
+<body>
+<div id="panel">
+  <div id="header">
+    <img id="emblem" src="Emblem.png"/>
+    <h1 id="title">Idle Marker Control</h1>
+    <button id="btnBack" action="page:settings">&#x2039; Back to settings</button>
+    <button id="closeX" action="close">&#x2715;</button>
+  </div>
+
+  <div id="page">
+    <div id="settings">
+      <div id="hero">
+        <div class="row">
+          <div class="label"><div id="place">-</div><div id="summary"/></div>
+          <button class="primary" id="btnHolo" action="holograms"><span id="holoText">-</span><span class="key" id="holoKey"/></button>
+        </div>
+        <div id="counts">
+          <div id="bar"><div id="barOn"/><div id="barOff"/></div>
+          <div id="legend"><span class="dot"/><span id="countOn"/><span class="dot off"/><span id="countOff"/></div>
+        </div>
+        <div id="tip">Walk up to a hologram and press <span class="key" id="interact"/> to turn that marker on or off. Settlers don't use markers that are off.</div>
+      </div>
+
+      <div id="columns">
+        <div class="column">
+          <div class="card">
+            <h2>Holograms</h2>
+            <div class="stack"><div class="label">When a game starts</div>
+              <div class="segment">
+                <button mode="last">As I left them</button><button mode="shown">Shown</button><button mode="hidden">Hidden</button>
+              </div></div>
+            <div class="row"><div class="label">Show markers that are off<div class="sub">In red, so they can be turned on again</div></div>
+              <div class="switch" key="ShowDisabled"><div class="knob"/></div></div>
+            <div class="row"><div class="label">Reach<div class="sub">How close to stand</div></div>
+              <div class="value"><input type="range" min="64" max="1024" step="2" value="64" key="FocusRadius" format="reach"/><div class="num" id="numFocusRadius"/></div></div>
+          </div>
+          <div class="card">
+            <h2>Shortcut key</h2>
+            <div class="row"><div class="key big" id="keyToggle">-</div>
+              <div class="label">Tap to show or hide the holograms<div class="sub">Hold to open this panel</div></div>
+              <button id="btnCapture" action="capture">Change</button></div>
+            <div class="notice" id="noticeToggle"/>
+            <div class="row"><div class="label">Hold time</div>
+              <div class="value"><input type="range" min="0.5" max="5" step="0.1" value="0.5" key="fSettingsHoldSeconds" format="seconds"/><div class="num" id="numfSettingsHoldSeconds"/></div></div>
+            <div class="row"><div class="label">Open this panel anywhere<div class="sub">Not only in workshop mode</div></div>
+              <div class="switch" key="bSettingsAnywhere"><div class="knob"/></div></div>
+          </div>
+        </div>
+        <div class="column">
+          <div class="card" id="labelCard">
+            <h2>Corner label</h2>
+            <div class="row"><div class="label">Show it in workshop mode</div>
+              <div class="switch" key="bShowStatusHud"><div class="knob"/></div></div>
+            <div id="screen"><div id="room"><div id="mark"><span class="dot"/><span class="line"/></div></div></div>
+            <div class="row"><div class="label sub">Drag the label to where it should sit</div>
+              <button class="link" action="labelspot">Default spot</button></div>
+            <div class="row"><div class="label">Size</div>
+              <div class="value"><input type="range" min="75" max="200" step="5" value="75" key="StatusHudScalePercent" format="percent"/><div class="num" id="numStatusHudScalePercent"/></div></div>
+          </div>
+          <div class="card">
+            <div class="row"><h2 class="label">Panel size</h2>
+              <div class="value"><input type="range" min="75" max="200" step="5" value="75" key="UiScalePercent" format="percent"/><div class="num" id="numUiScalePercent"/></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="about">
+      <img id="logo" src="IdleMarkerControl.png"/>
+      <div id="aboutVersion"/>
+      <div id="author">By NOBODY</div>
+      <div class="card">
+        <h2>Credits</h2>
+        <div class="credit"><span>Fallout 4 Script Extender (F4SE)</span><span class="by">Ian Patterson, Stephen Abel and Brendan Borthwick</span></div>
+        <div class="credit"><span>Address Library for F4SE Plugins</span><span class="by">meh321</span></div>
+        <div class="credit"><span>CommonLibF4 AV</span><span class="by">LucaDotGit, alandtse and Ryan McKenzie</span></div>
+        <div class="credit"><span>RmlUi 6.3</span><span class="by">The RmlUi Team and contributors</span></div>
+      </div>
+      <div class="card">
+        <h2>License</h2>
+        <div class="sub">Idle Marker Control &#xA9; 2026 NOBODY. Free software under the GNU General Public License, version 3, without any warranty. The source code is at github.com/NOBOBYoO/IdleMarkerControl. The hologram models are derived from Fallout 4 and belong to Bethesda.</div>
+        <div class="license" license="IdleMarkerControl"><button class="license-head" action="license"><span>Idle Marker Control</span><span class="by">GPL-3.0</span></button><div class="license-text"/></div>
+      </div>
+      <div class="card">
+        <h2>Third-party licenses</h2>
+        <div class="license" license="rmlui"><button class="license-head" action="license"><span>RmlUi 6.3</span><span class="by">MIT</span></button><div class="license-text"/></div>
+        <div class="license" license="containers"><button class="license-head" action="license"><span>robin_hood and itlib</span><span class="by">MIT</span></button><div class="license-text"/></div>
+        <div class="license" license="freetype"><button class="license-head" action="license"><span>FreeType 2.14.1</span><span class="by">FreeType Project License</span></button><div class="license-text"/></div>
+        <div class="license" license="commonlibf4"><button class="license-head" action="license"><span>CommonLibF4 AV</span><span class="by">MIT</span></button><div class="license-text"/></div>
+        <div class="license" license="spdlog"><button class="license-head" action="license"><span>spdlog</span><span class="by">MIT</span></button><div class="license-text"/></div>
+        <div class="license" license="fmt"><button class="license-head" action="license"><span>fmt</span><span class="by">MIT</span></button><div class="license-text"/></div>
+      </div>
+    </div>
+
+    <div id="changelog"/>
+  </div>
+
+  <div class="notice" id="noticeMain"/>
+  <div id="footer">
+    <button class="link" id="ver" action="page:about">-</button>
+    <button class="link" id="btnChangelog" action="page:changelog">Changelog</button>
+    <div class="label sub"><div id="saved">Changes are saved automatically</div></div>
+    <button class="danger" id="btnReset" action="reset">Reset to defaults</button>
+    <button id="btnClose" action="close">Close<span class="key">Esc</span></button>
+  </div>
+</div>
+</body></rml>

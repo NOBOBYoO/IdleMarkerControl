@@ -1,0 +1,65 @@
+cmake_minimum_required(VERSION 4.3.0)
+
+set(COMMONLIB_PLUGIN_NAME "IdleMarkerControl")
+set(COMMONLIB_PLUGIN_AUTHOR "NOBODY")
+set(COMMONLIB_PLUGIN_VERSION "2.0.0.0")
+set(COMMONLIB_PLUGIN_LICENSE "GPL-3.0")
+set(COMMONLIB_PLUGIN_DESCRIPTION "Idle Marker Control - F4SE plugin to show and toggle settlement idle markers in workshop mode.")
+string(TIMESTAMP COMMONLIB_PLUGIN_COPYRIGHT_YEAR "%Y" UTC)
+
+project(
+	"${COMMONLIB_PLUGIN_NAME}"
+	VERSION "${COMMONLIB_PLUGIN_VERSION}"
+	DESCRIPTION "${COMMONLIB_PLUGIN_DESCRIPTION}"
+	LANGUAGES C CXX
+)
+
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_INTERPROCEDURAL_OPTIMIZATION ON)
+set(CMAKE_INTERPROCEDURAL_OPTIMIZATION_DEBUG OFF)
+set(CMAKE_INTERPROCEDURAL_OPTIMIZATION_RELWITHDEBINFO OFF)
+set(CMAKE_OPTIMIZE_DEPENDENCIES ON)
+
+file(TO_NATIVE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/" SOURCE_ROOT)
+add_compile_options("/d1trimfile:${SOURCE_ROOT}")
+
+set(COMMONLIB_RUNTIME_VR OFF)
+set(COMMONLIB_RUNTIME_OG ON)
+set(COMMONLIB_RUNTIME_NG ON)
+set(COMMONLIB_RUNTIME_AE ON)
+set(COMMONLIB_OPTION_FMT ON)
+set(COMMONLIB_OPTION_XBYAK OFF)
+set(COMMONLIB_OPTION_INI OFF)
+set(COMMONLIB_OPTION_TOML OFF)
+set(COMMONLIB_OPTION_JSON OFF)
+
+include(FetchContent)
+FetchContent_Declare(
+	commonlibf4
+	GIT_REPOSITORY https://github.com/LucaDotGit/CommonLibF4.git
+	GIT_TAG e337150ac993daaa9d089fcddf7a6ce9a6bad42f
+	PATCH_COMMAND git checkout -q -- . COMMAND git apply --ignore-whitespace "${CMAKE_CURRENT_SOURCE_DIR}/cmake/CommonLibF4.patch"
+	EXCLUDE_FROM_ALL
+)
+FetchContent_MakeAvailable(commonlibf4)
+
+include("${commonlibf4_SOURCE_DIR}/cmake/GenerateXsePluginInfo.cmake")
+generate_xse_plugin_info("${commonlibf4_SOURCE_DIR}")
+
+add_subdirectory(rml EXCLUDE_FROM_ALL)
+
+file(GLOB SOURCES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp" "${CMAKE_CURRENT_SOURCE_DIR}/src/*.hpp")
+add_library("${PROJECT_NAME}" SHARED ${SOURCES} "${XSE_PLUGIN_INFO_CPP_TARGET}" "${WIN32_VERSION_TARGET}")
+target_include_directories("${PROJECT_NAME}" PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src" "${CMAKE_CURRENT_BINARY_DIR}/include")
+target_precompile_headers("${PROJECT_NAME}" PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src/PCH.hpp")
+target_link_libraries("${PROJECT_NAME}" PRIVATE CommonLibF4::CommonLibF4 imc_host)
+target_link_options("${PROJECT_NAME}" PRIVATE "/PDBALTPATH:${PROJECT_NAME}.pdb")
+target_compile_definitions("${PROJECT_NAME}" PRIVATE IMC_VERSION="${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}.${PROJECT_VERSION_PATCH}")
+
+set(LICENSES "${CMAKE_CURRENT_BINARY_DIR}/licenses")
+configure_file("${commonlibf4_SOURCE_DIR}/LICENSE.md" "${LICENSES}/commonlibf4.txt" COPYONLY)
+foreach(LIBRARY spdlog fmt)
+	configure_file("${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/share/${LIBRARY}/copyright" "${LICENSES}/${LIBRARY}.txt" COPYONLY)
+endforeach()
